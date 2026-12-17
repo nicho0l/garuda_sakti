@@ -118,7 +118,7 @@
 </head>
 <body class="bg-darkBg text-white antialiased selection:bg-red-600 selection:text-white">
 
-    <!-- NAVBAR (Absolute, Sticky Effect on Scroll) -->
+    <!-- NAVBAR -->
     <nav id="navbar" class="absolute top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-white/5 bg-gradient-to-b from-black/80 via-black/40 to-transparent">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
@@ -138,16 +138,20 @@
                     <a href="#tentang" class="nav-link text-white hover:text-red-500 transition-colors">Tentang Kami</a>
                 </div>
 
-                <!-- Kanan: Tombol Auth (User Login / Guest Pop-up) -->
+                <!-- Kanan: Profil User / Auth Buttons -->
                 <div class="hidden md:flex items-center space-x-4">
                     @auth
-                        <div class="flex items-center gap-3 bg-darkCard border border-darkBorder px-4 py-2 rounded-lg">
-                            <i class="fa-solid fa-user-check text-red-500"></i>
-                            <span class="text-sm font-semibold text-white">{{ Auth::user()->name }}</span>
-                        </div>
+                        <!-- Link mengarah langsung ke halaman profil (logins.blade.php) -->
+                        <a href="{{ route('profil') }}" class="flex items-center gap-3 bg-darkCard border border-darkBorder pl-2 pr-4 py-1.5 rounded-full hover:border-red-600/60 hover:bg-[#222222] transition-all cursor-pointer group">
+                            <div class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center text-white font-bold text-xs overflow-hidden border border-red-400 shrink-0">
+                                <img src="{{ Auth::user()->avatar ?? 'https://placehold.co/100x100/dc2626/ffffff?text=' . strtoupper(substr(Auth::user()->name ?? 'U', 0, 1)) }}" alt="Profile" class="w-full h-full object-cover">
+                            </div>
+                            <span class="text-sm font-semibold text-white group-hover:text-red-400 transition-colors leading-none">{{ Auth::user()->name }}</span>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 group-hover:text-red-400 group-hover:translate-x-0.5 transition-all ml-1"></i>
+                        </a>
                         <form action="{{ route('logout') }}" method="POST" class="inline">
                             @csrf
-                            <button type="submit" class="px-4 py-2 text-xs font-semibold text-gray-400 hover:text-red-500 transition-colors">
+                            <button type="submit" class="px-3 py-2 text-xs font-semibold text-gray-400 hover:text-red-500 transition-colors">
                                 Logout
                             </button>
                         </form>
@@ -178,10 +182,15 @@
             <a href="#tentang" class="block text-base font-medium text-white hover:text-red-500 transition-colors">Tentang Kami</a>
             <div class="pt-4 flex flex-col gap-3 border-t border-darkBorder">
                 @auth
-                    <div class="flex items-center gap-3 bg-darkCard border border-darkBorder px-4 py-2.5 rounded-lg">
-                        <i class="fa-solid fa-user-check text-red-500"></i>
-                        <span class="text-sm font-semibold text-white">{{ Auth::user()->name }}</span>
-                    </div>
+                    <a href="{{ route('profil') }}" class="flex items-center gap-3 bg-darkCard border border-darkBorder hover:border-red-600/50 p-3 rounded-xl w-full transition-all">
+                        <div class="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center text-white font-bold text-sm overflow-hidden border border-red-400">
+                            <img src="{{ Auth::user()->avatar ?? 'https://placehold.co/100x100/dc2626/ffffff?text=' . strtoupper(substr(Auth::user()->name ?? 'U', 0, 1)) }}" alt="Profile" class="w-full h-full object-cover">
+                        </div>
+                        <div class="text-left">
+                            <p class="text-sm font-bold text-white">{{ Auth::user()->name }}</p>
+                            <p class="text-xs text-red-500">Lihat Profil & Kendaraan →</p>
+                        </div>
+                    </a>
                     <form action="{{ route('logout') }}" method="POST" class="w-full">
                         @csrf
                         <button type="submit" class="w-full py-2.5 text-center text-sm font-semibold text-gray-400 hover:text-red-500 border border-darkBorder rounded-lg">
@@ -198,11 +207,11 @@
 
     <!-- HERO SECTION -->
     <section id="beranda" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden bg-darkBg">
-        <!-- Pulse Glow Background Backgrounds -->
+        <!-- Ambient Radial Glow -->
         <div class="absolute top-1/4 -left-20 w-96 h-96 bg-red-600/10 rounded-full blur-[120px] pointer-events-none animate-pulse-glow"></div>
         <div class="absolute bottom-10 right-10 w-[500px] h-[500px] bg-red-900/10 rounded-full blur-[150px] pointer-events-none"></div>
 
-        <!-- Aksen Gradasi Merah Diagonal Kanan (Floating) -->
+        <!-- Diagonal Red Accents Right -->
         <div class="absolute right-0 top-0 bottom-0 w-full lg:w-1/2 overflow-hidden pointer-events-none opacity-30 lg:opacity-100">
             <div class="absolute -right-32 -top-20 w-[850px] h-[120%] bg-gradient-to-bl from-red-900/50 via-red-950/20 to-transparent skew-x-12 animate-float"></div>
         </div>
@@ -224,10 +233,10 @@
                 </p>
 
                 <div class="flex flex-wrap items-center gap-4">
-                    <button onclick="openBookingModal('Servis Umum')" class="px-8 py-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg shadow-xl shadow-red-600/30 hover:shadow-red-600/50 active:scale-95 transition-all duration-200 flex items-center gap-3 group">
+                    <a href="{{ route('booking.create', ['paket' => 'Servis Umum']) }}" class="px-8 py-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg shadow-xl shadow-red-600/30 hover:shadow-red-600/50 active:scale-95 transition-all duration-200 flex items-center gap-3 group">
                         <span>Booking Servis</span>
                         <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
-                    </button>
+                    </a>
                     <a href="#layanan" class="px-8 py-4 bg-darkCard hover:bg-darkBorder text-gray-200 border border-darkBorder font-semibold rounded-lg hover:text-white transition-all duration-200">
                         Lihat Layanan
                     </a>
@@ -269,31 +278,22 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal">
-                <!-- Promo Card 1 -->
+                @forelse($promos as $promo)
                 <div class="relative bg-gradient-to-br from-[#7f1d1d]/90 via-[#450a0a]/90 to-[#181818] border border-red-900/50 rounded-2xl p-8 sm:p-10 overflow-hidden shadow-2xl hover-glow group">
-                    <div class="absolute -right-10 -bottom-10 w-56 h-56 bg-red-600/20 rounded-full blur-3xl pointer-events-none group-hover:bg-red-600/30 transition-all"></div>
                     <div class="relative z-10">
-                        <span class="inline-block bg-red-600 text-white font-black text-2xl sm:text-3xl px-4 py-1.5 rounded-lg mb-4 shadow-lg shadow-red-900/40">DISKON 20%</span>
-                        <h3 class="text-2xl font-bold text-white mb-2">Servis Berkala Oktober</h3>
-                        <p class="text-gray-300 text-sm mb-8 font-light">Berlaku hingga 31 Oktober 2026</p>
-                        <button onclick="openBookingModal('Servis Berkala Oktober - Diskon 20%')" class="px-6 py-3 bg-transparent hover:bg-white/10 text-white border border-white/30 hover:border-white font-semibold rounded-lg transition-all text-sm active:scale-95">
+                        <span class="inline-block bg-red-600 text-white font-black text-2xl sm:text-3xl px-4 py-1.5 rounded-lg mb-4 shadow-lg shadow-red-900/40">{{ $promo->badge }}</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">{{ $promo->title }}</h3>
+                        <p class="text-gray-300 text-sm mb-8 font-light">{{ $promo->description }}</p>
+                        <a href="{{ route('booking.create', ['paket' => $promo->title . ' - ' . $promo->badge]) }}" class="inline-block px-6 py-3 bg-transparent hover:bg-white/10 text-white border border-white/30 hover:border-white font-semibold rounded-lg transition-all text-sm active:scale-95">
                             Booking sekarang
-                        </button>
+                        </a>
                     </div>
                 </div>
-
-                <!-- Promo Card 2 -->
-                <div class="relative bg-gradient-to-br from-[#991b1b]/80 via-[#450a0a]/80 to-[#181818] border border-red-900/50 rounded-2xl p-8 sm:p-10 overflow-hidden shadow-2xl hover-glow group">
-                    <div class="absolute -right-10 -bottom-10 w-56 h-56 bg-red-600/20 rounded-full blur-3xl pointer-events-none group-hover:bg-red-600/30 transition-all"></div>
-                    <div class="relative z-10">
-                        <span class="inline-block bg-white text-red-700 font-black text-2xl sm:text-3xl px-4 py-1.5 rounded-lg mb-4 shadow-lg">GRATIS</span>
-                        <h3 class="text-2xl font-bold text-white mb-2">Cek 20 titik kendaraan</h3>
-                        <p class="text-gray-300 text-sm mb-8 font-light">Untuk setiap booking ganti oli</p>
-                        <button onclick="openBookingModal('Gratis Cek 20 Titik (Ganti Oli)')" class="px-6 py-3 bg-transparent hover:bg-white/10 text-white border border-white/30 hover:border-white font-semibold rounded-lg transition-all text-sm active:scale-95">
-                            Booking sekarang
-                        </button>
-                    </div>
+                @empty
+                <div class="col-span-full text-center py-8 text-gray-500 text-sm">
+                    Belum ada promo aktif saat ini.
                 </div>
+                @endforelse
             </div>
         </div>
     </section>
@@ -309,125 +309,25 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
-                <!-- 1. Ganti Oli -->
-                <div onclick="openBookingModal('Ganti Oli')" class="bg-darkCard border border-darkBorder p-6 rounded-2xl hover-glow cursor-pointer transition-all flex flex-col justify-between group">
+                @forelse($services as $service)
+                <a href="{{ route('booking.create', ['paket' => $service->name]) }}" class="bg-darkCard border border-darkBorder p-6 rounded-2xl hover-glow cursor-pointer transition-all flex flex-col justify-between group">
                     <div>
                         <div class="w-12 h-12 bg-red-950/60 border border-red-900/50 rounded-xl flex items-center justify-center text-red-500 mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-droplet text-xl"></i>
+                            <i class="fa-solid {{ $service->icon ?? 'fa-screwdriver-wrench' }} text-xl"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-1 group-hover:text-red-500 transition-colors">Ganti Oli</h3>
-                        <p class="text-xs text-gray-400 mb-6 font-light">Durasi 45 menit</p>
+                        <h3 class="text-lg font-bold text-white mb-1 group-hover:text-red-500 transition-colors">{{ $service->name }}</h3>
+                        <p class="text-xs text-gray-400 mb-6 font-light">Durasi {{ $service->duration }}</p>
                     </div>
                     <div>
                         <p class="text-xs text-gray-400 mb-1">Mulai</p>
-                        <p class="text-xl font-extrabold text-white">Rp250.000</p>
+                        <p class="text-xl font-extrabold text-white">Rp{{ number_format($service->price, 0, ',', '.') }}</p>
                     </div>
+                </a>
+                @empty
+                <div class="col-span-full text-center py-8 text-gray-500 text-sm">
+                    Belum ada layanan yang ditambahkan.
                 </div>
-
-                <!-- 2. Servis Berkala -->
-                <div onclick="openBookingModal('Servis Berkala')" class="bg-darkCard border border-darkBorder p-6 rounded-2xl hover-glow cursor-pointer transition-all flex flex-col justify-between group">
-                    <div>
-                        <div class="w-12 h-12 bg-red-950/60 border border-red-900/50 rounded-xl flex items-center justify-center text-red-500 mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-screwdriver-wrench text-xl"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-1 group-hover:text-red-500 transition-colors">Servis Berkala</h3>
-                        <p class="text-xs text-gray-400 mb-6 font-light">Durasi 2 jam</p>
-                    </div>
-                    <div>
-                        <p class="text-xs text-gray-400 mb-1">Mulai</p>
-                        <p class="text-xl font-extrabold text-white">Rp450.000</p>
-                    </div>
-                </div>
-
-                <!-- 3. Tune Up -->
-                <div onclick="openBookingModal('Tune Up')" class="bg-darkCard border border-darkBorder p-6 rounded-2xl hover-glow cursor-pointer transition-all flex flex-col justify-between group">
-                    <div>
-                        <div class="w-12 h-12 bg-red-950/60 border border-red-900/50 rounded-xl flex items-center justify-center text-red-500 mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-sliders text-xl"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-1 group-hover:text-red-500 transition-colors">Tune Up</h3>
-                        <p class="text-xs text-gray-400 mb-6 font-light">Durasi 3 jam</p>
-                    </div>
-                    <div>
-                        <p class="text-xs text-gray-400 mb-1">Mulai</p>
-                        <p class="text-xl font-extrabold text-white">Rp650.000</p>
-                    </div>
-                </div>
-
-                <!-- 4. Servis Rem -->
-                <div onclick="openBookingModal('Servis Rem')" class="bg-darkCard border border-darkBorder p-6 rounded-2xl hover-glow cursor-pointer transition-all flex flex-col justify-between group">
-                    <div>
-                        <div class="w-12 h-12 bg-red-950/60 border border-red-900/50 rounded-xl flex items-center justify-center text-red-500 mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-bullseye text-xl"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-1 group-hover:text-red-500 transition-colors">Servis Rem</h3>
-                        <p class="text-xs text-gray-400 mb-6 font-light">Durasi 1,5 jam</p>
-                    </div>
-                    <div>
-                        <p class="text-xs text-gray-400 mb-1">Mulai</p>
-                        <p class="text-xl font-extrabold text-white">Rp350.000</p>
-                    </div>
-                </div>
-
-                <!-- 5. Spooring & Balancing -->
-                <div onclick="openBookingModal('Spooring & Balancing')" class="bg-darkCard border border-darkBorder p-6 rounded-2xl hover-glow cursor-pointer transition-all flex flex-col justify-between group">
-                    <div>
-                        <div class="w-12 h-12 bg-red-950/60 border border-red-900/50 rounded-xl flex items-center justify-center text-red-500 mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-compass text-xl"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-1 group-hover:text-red-500 transition-colors">Spooring & Balancing</h3>
-                        <p class="text-xs text-gray-400 mb-6 font-light">Durasi 1,5 jam</p>
-                    </div>
-                    <div>
-                        <p class="text-xs text-gray-400 mb-1">Mulai</p>
-                        <p class="text-xl font-extrabold text-white">Rp300.000</p>
-                    </div>
-                </div>
-
-                <!-- 6. AC Service -->
-                <div onclick="openBookingModal('AC Service')" class="bg-darkCard border border-darkBorder p-6 rounded-2xl hover-glow cursor-pointer transition-all flex flex-col justify-between group">
-                    <div>
-                        <div class="w-12 h-12 bg-red-950/60 border border-red-900/50 rounded-xl flex items-center justify-center text-red-500 mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-snowflake text-xl"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-1 group-hover:text-red-500 transition-colors">AC Service</h3>
-                        <p class="text-xs text-gray-400 mb-6 font-light">Durasi 2 jam</p>
-                    </div>
-                    <div>
-                        <p class="text-xs text-gray-400 mb-1">Mulai</p>
-                        <p class="text-xl font-extrabold text-white">Rp400.000</p>
-                    </div>
-                </div>
-
-                <!-- 7. Aki & Kelistrikan -->
-                <div onclick="openBookingModal('Aki & Kelistrikan')" class="bg-darkCard border border-darkBorder p-6 rounded-2xl hover-glow cursor-pointer transition-all flex flex-col justify-between group">
-                    <div>
-                        <div class="w-12 h-12 bg-red-950/60 border border-red-900/50 rounded-xl flex items-center justify-center text-red-500 mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-car-battery text-xl"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-1 group-hover:text-red-500 transition-colors">Aki & Kelistrikan</h3>
-                        <p class="text-xs text-gray-400 mb-6 font-light">Durasi 1 jam</p>
-                    </div>
-                    <div>
-                        <p class="text-xs text-gray-400 mb-1">Mulai</p>
-                        <p class="text-xl font-extrabold text-white">Rp200.000</p>
-                    </div>
-                </div>
-
-                <!-- 8. Perbaikan Umum -->
-                <div onclick="openBookingModal('Perbaikan Umum')" class="bg-darkCard border border-darkBorder p-6 rounded-2xl hover-glow cursor-pointer transition-all flex flex-col justify-between group">
-                    <div>
-                        <div class="w-12 h-12 bg-red-950/60 border border-red-900/50 rounded-xl flex items-center justify-center text-red-500 mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-car text-xl"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-1 group-hover:text-red-500 transition-colors">Perbaikan Umum</h3>
-                        <p class="text-xs text-gray-400 mb-6 font-light">Durasi Estimasi di bengkel</p>
-                    </div>
-                    <div>
-                        <p class="text-xs text-gray-400 mb-1">Mulai</p>
-                        <p class="text-xl font-extrabold text-white">Rp150.000</p>
-                    </div>
-                </div>
+                @endforelse
             </div>
         </div>
     </section>
@@ -438,7 +338,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
                 <div>
                     <span class="text-red-500 font-bold uppercase tracking-widest text-xs">TENTANG KAMI</span>
-                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-1 mb-6">Garuda Sakti Motor</h2>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-1 mb-6">{{ $setting->workshop_name ?? 'Garuda Sakti Motor' }}</h2>
                     <p class="text-gray-300 leading-relaxed mb-8 font-light">
                         Bengkel mobil profesional yang mengutamakan transparansi, kecepatan pengerjaan, dan kualitas suku cadang orisinil. Didukung oleh mekanik berpengalaman bersertifikat resmi serta peralatan diagnostik modern.
                     </p>
@@ -449,7 +349,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-white">Alamat Bengkel</h4>
-                                <p class="text-gray-400 text-sm font-light">Perum Harapan Kita, Jl. Pawon Raya No.14-16, Bencongan, Kec. Karawaci, Kabupaten Tangerang, Banten 15810</p>
+                                <p class="text-gray-400 text-sm font-light">{{ $setting->address ?? 'Perum Harapan Kita, Jl. Pawon Raya No.14-16, Bencongan, Kec. Karawaci, Kabupaten Tangerang, Banten 15810' }}</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
@@ -458,32 +358,42 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-white">Jam Operasional</h4>
-                                <p class="text-gray-400 text-sm font-light">Senin - Minggu: 08.00 - 17.00 WIB</p>
+                                <p class="text-gray-400 text-sm font-light">{{ $setting->operational_hours ?? 'Senin - Minggu: 08.00 - 17.00 WIB' }}</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="bg-darkCard border border-darkBorder p-8 rounded-2xl shadow-2xl">
-                    <h3 class="text-xl font-bold text-white mb-6">Hubungi & Lokasi Kami</h3>
+                    <h3 class="text-xl font-bold text-white mb-6">Hubungi & Ikuti Kami</h3>
                     <div class="space-y-4">
-                        <a href="tel:085716851004" class="flex items-center gap-4 p-4 rounded-xl bg-darkBg border border-darkBorder hover:border-red-600/50 transition-all group">
+                        <a href="tel:{{ $setting->phone ?? '085716851004' }}" class="flex items-center gap-4 p-4 rounded-xl bg-darkBg border border-darkBorder hover:border-red-600/50 transition-all group">
                             <div class="w-10 h-10 rounded-lg bg-red-950/50 flex items-center justify-center text-red-500">
                                 <i class="fa-solid fa-phone"></i>
                             </div>
                             <div>
                                 <p class="text-xs text-gray-400">Telepon / WhatsApp</p>
-                                <p class="text-sm font-semibold text-white group-hover:text-red-500 transition-colors">085716851004</p>
+                                <p class="text-sm font-semibold text-white group-hover:text-red-500 transition-colors">{{ $setting->phone ?? '085716851004' }}</p>
                             </div>
                         </a>
 
-                        <a href="mailto:garudasakti@gmail.com" class="flex items-center gap-4 p-4 rounded-xl bg-darkBg border border-darkBorder hover:border-red-600/50 transition-all group">
+                        <a href="https://instagram.com/{{ ltrim($setting->instagram ?? 'garudasaktimotor', '@') }}" target="_blank" class="flex items-center gap-4 p-4 rounded-xl bg-darkBg border border-darkBorder hover:border-red-600/50 transition-all group">
+                            <div class="w-10 h-10 rounded-lg bg-red-950/50 flex items-center justify-center text-red-500">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Instagram</p>
+                                <p class="text-sm font-semibold text-white group-hover:text-red-500 transition-colors">{{ $setting->instagram ?? '@garudasaktimotor' }}</p>
+                            </div>
+                        </a>
+
+                        <a href="mailto:{{ $setting->email ?? 'garudasaktimotor@gmail.com' }}" class="flex items-center gap-4 p-4 rounded-xl bg-darkBg border border-darkBorder hover:border-red-600/50 transition-all group">
                             <div class="w-10 h-10 rounded-lg bg-red-950/50 flex items-center justify-center text-red-500">
                                 <i class="fa-solid fa-envelope"></i>
                             </div>
                             <div>
-                                <p class="text-xs text-gray-400">Email Resmi</p>
-                                <p class="text-sm font-semibold text-white group-hover:text-red-500 transition-colors">garudasakti@gmail.com</p>
+                                <p class="text-xs text-gray-400">Email</p>
+                                <p class="text-sm font-semibold text-white group-hover:text-red-500 transition-colors">{{ $setting->email ?? 'garudasaktimotor@gmail.com' }}</p>
                             </div>
                         </a>
                     </div>
@@ -492,52 +402,70 @@
         </div>
     </section>
 
-    <!-- FOOTER (Presisi Gambar Acuan) -->
+    <!-- FOOTER -->
     <footer class="bg-[#0e0e0e] border-t border-darkBorder pt-16 pb-12 text-gray-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-16">
-                <!-- Kolom 1: Tautan Cepat -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-xl font-black text-white">Garuda Sakti Motor</span>
+                        <span class="w-2 h-2 bg-red-600 rounded-full inline-block"></span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6 font-light">
+                        Solusi perawatan & perbaikan kendaraan modern dengan standar pelayanan tertinggi.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://instagram.com/garudasaktimotor" target="_blank" class="w-9 h-9 rounded-full bg-darkCard border border-darkBorder hover:border-red-600 hover:bg-red-600 text-gray-400 hover:text-white flex items-center justify-center transition-all duration-200">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="tel:085716851004" class="w-9 h-9 rounded-full bg-darkCard border border-darkBorder hover:border-red-600 hover:bg-red-600 text-gray-400 hover:text-white flex items-center justify-center transition-all duration-200">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="mailto:garudasaktimotor@gmail.com" class="w-9 h-9 rounded-full bg-darkCard border border-darkBorder hover:border-red-600 hover:bg-red-600 text-gray-400 hover:text-white flex items-center justify-center transition-all duration-200">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
                 <div>
-                    <h3 class="text-white font-bold text-lg mb-6">Tautan Cepat</h3>
-                    <ul class="space-y-4 text-sm font-medium">
-                        <li><a href="#beranda" class="text-red-500 hover:underline">Beranda</a></li>
-                        <li><a href="#promo" class="text-gray-300 hover:text-white transition-colors">Booking</a></li>
-                        <li><a href="#layanan" class="text-gray-300 hover:text-white transition-colors">Service</a></li>
-                        <li><a href="#tentang" class="text-gray-300 hover:text-white transition-colors">Tentang Kami</a></li>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-5">Menu Utama</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#beranda" class="hover:text-red-500 transition-colors">Beranda</a></li>
+                        <li><a href="#layanan" class="hover:text-red-500 transition-colors">Layanan</a></li>
+                        <li><a href="#promo" class="hover:text-red-500 transition-colors">Promo & Booking</a></li>
+                        <li><a href="#tentang" class="hover:text-red-500 transition-colors">Tentang Kami</a></li>
                     </ul>
                 </div>
 
-                <!-- Kolom 2: Hubungi Kami -->
                 <div>
-                    <h3 class="text-white font-bold text-lg mb-6">Hubungi Kami</h3>
-                    <div class="space-y-5 text-sm text-gray-300 leading-relaxed font-light">
-                        <p>Perum Harapan Kita, Jl. Pawon Raya No.14-16, Bencongan, Kec. Karawaci, Kabupaten Tangerang, Banten 15810</p>
-                        <p class="font-normal">garudasakti@gmail.com</p>
-                        <p class="font-normal">085716851004</p>
-                    </div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-5">Layanan Populer</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="{{ route('booking.create', ['paket' => 'Ganti Oli']) }}" class="hover:text-red-500 transition-colors">Ganti Oli</a></li>
+                        <li><a href="{{ route('booking.create', ['paket' => 'Servis Berkala']) }}" class="hover:text-red-500 transition-colors">Servis Berkala</a></li>
+                        <li><a href="{{ route('booking.create', ['paket' => 'Tune Up']) }}" class="hover:text-red-500 transition-colors">Tune Up</a></li>
+                        <li><a href="{{ route('booking.create', ['paket' => 'AC Service']) }}" class="hover:text-red-500 transition-colors">AC Service</a></li>
+                    </ul>
                 </div>
 
-                <!-- Kolom 3: Social Media -->
                 <div>
-                    <h3 class="text-white font-bold text-lg mb-6">Social Media</h3>
-                    <div class="flex items-center gap-4">
-                        <!-- Instagram (Coral/Merah Muda) -->
-                        <a href="https://instagram.com" target="_blank" class="w-12 h-12 rounded-full bg-[#e15b64] text-white flex items-center justify-center text-xl shadow-lg hover:scale-110 transition-transform">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <!-- YouTube (Abu-abu Terang) -->
-                        <a href="https://youtube.com" target="_blank" class="w-12 h-12 rounded-full bg-[#d8d8d8] text-[#111111] flex items-center justify-center text-xl shadow-lg hover:scale-110 transition-transform">
-                            <i class="fa-brands fa-youtube"></i>
-                        </a>
-                        <!-- TikTok (Abu-abu Terang) -->
-                        <a href="https://tiktok.com" target="_blank" class="w-12 h-12 rounded-full bg-[#d8d8d8] text-[#111111] flex items-center justify-center text-xl shadow-lg hover:scale-110 transition-transform">
-                            <i class="fa-brands fa-tiktok"></i>
-                        </a>
-                    </div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-5">Informasi Kontak</h4>
+                    <ul class="space-y-3.5 text-sm text-gray-400 font-light">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-red-500 mt-1"></i>
+                            <span>Perum Harapan Kita, Jl. Pawon Raya No.14-16, Bencongan, Kec. Karawaci, Kabupaten Tangerang, Banten 15810</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-red-500"></i>
+                            <a href="tel:085716851004" class="hover:text-white transition-colors">085716851004</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-red-500"></i>
+                            <a href="mailto:garudasaktimotor@gmail.com" class="hover:text-white transition-colors">garudasaktimotor@gmail.com</a>
+                        </li>
+                    </ul>
                 </div>
             </div>
 
-            <!-- Bottom Copyright Bar -->
             <div class="border-t border-darkBorder pt-8 text-center">
                 <p class="text-xs font-medium text-gray-400 tracking-wide">
                     Garuda Sakti Motor 2026©
@@ -546,38 +474,33 @@
         </div>
     </footer>
 
-    <!-- MODAL CONTAINER (POPUP LOGIN & DAFTAR) -->
+    <!-- MODAL CONTAINER (POPUP LOGIN, DAFTAR & BOOKING) -->
     <div id="app-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden transition-all duration-300">
-        <div class="relative w-full max-w-md bg-[#161616] border border-[#282828] rounded-2xl p-6 sm:p-8 shadow-2xl overflow-hidden">
-            <!-- Close Button -->
+        <div class="relative w-full max-w-md bg-[#161616] border border-[#282828] rounded-2xl p-6 sm:p-8 shadow-2xl overflow-y-auto max-h-[90vh]">
             <button onclick="closeModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-lg w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-
-            <!-- Dynamic Modal Content -->
             <div id="modal-content"></div>
         </div>
     </div>
 
-    <!-- JAVASCRIPT LOGIC -->
+    <!-- JAVASCRIPT INTERACTIVITY & ANIMATION LOGIC -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Scroll Entrance Animation
+            // Scroll Reveal Animation (Intersection Observer)
             const revealElements = document.querySelectorAll('.reveal');
             const revealOnScroll = () => {
                 const windowHeight = window.innerHeight;
                 revealElements.forEach(el => {
-                    if (el) {
-                        const elementTop = el.getBoundingClientRect().top;
-                        if (elementTop < windowHeight - 80) {
-                            el.classList.add('active');
-                        }
+                    const elementTop = el.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - 80) {
+                        el.classList.add('active');
                     }
                 });
             };
 
             window.addEventListener('scroll', revealOnScroll);
-            revealOnScroll();
+            revealOnScroll(); // Trigger on load
 
             // Mobile Menu Toggle
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -588,22 +511,21 @@
                 });
             }
 
-            // Navbar Background Change on Scroll
+            // Dynamic Navbar Scroll Transition
             const navbar = document.getElementById('navbar');
             if (navbar) {
                 window.addEventListener('scroll', () => {
                     if (window.scrollY > 30) {
-                        navbar.classList.add('bg-[#111111]/95', 'shadow-2xl', 'backdrop-blur-md', 'border-white/10');
-                        navbar.classList.remove('bg-gradient-to-b');
+                        navbar.classList.remove('absolute', 'bg-gradient-to-b');
+                        navbar.classList.add('fixed', 'bg-[#111111]/95', 'shadow-2xl', 'backdrop-blur-md', 'border-white/10');
                     } else {
-                        navbar.classList.remove('bg-[#111111]/95', 'shadow-2xl', 'backdrop-blur-md', 'border-white/10');
-                        navbar.classList.add('bg-gradient-to-b');
+                        navbar.classList.remove('fixed', 'bg-[#111111]/95', 'shadow-2xl', 'backdrop-blur-md', 'border-white/10');
+                        navbar.classList.add('absolute', 'bg-gradient-to-b');
                     }
                 });
             }
         });
 
-        // Open Modal Function (Login / Daftar)
         function openModal(type) {
             const modal = document.getElementById('app-modal');
             const content = document.getElementById('modal-content');
@@ -612,116 +534,145 @@
 
             if (type === 'login') {
                 content.innerHTML = `
-                    <h2 class="text-3xl font-black text-white mb-1 tracking-tight">Masuk</h2>
-                    <p class="text-sm text-gray-400 mb-6 font-light">Masuk untuk booking dan melihat riwayat servis.</p>
-                    
-                    <!-- Google Login Button -->
-                    <button type="button" class="w-full flex items-center justify-center gap-3 bg-[#1e1e1e] hover:bg-[#252525] border border-[#333333] text-white py-3 px-4 rounded-xl font-medium text-sm transition-all mb-6 active:scale-95">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24">
-                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-                        </svg>
-                        <span>Lanjutkan dengan Google</span>
-                    </button>
-
-                    <div class="text-center text-xs text-gray-500 mb-6 font-medium">atau dengan email</div>
-
+                    <h2 class="text-3xl font-extrabold text-white mb-1 tracking-tight">Masuk</h2>
+                    <p class="text-sm text-gray-400 mb-6">Masuk untuk booking dan melihat riwayat servis.</p>
                     <form onsubmit="submitLogin(event)" class="space-y-4">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         <div>
                             <label class="block text-xs font-bold text-gray-400 mb-2 tracking-wider">EMAIL</label>
-                            <input type="email" id="login-email" name="email" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm transition-colors" placeholder="nama@email.com">
+                            <input type="email" id="login-email" name="email" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm transition-colors">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-400 mb-2 tracking-wider">PASSWORD</label>
-                            <input type="password" id="login-password" name="password" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm transition-colors" placeholder="••••••••">
+                            <input type="password" id="login-password" name="password" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm transition-colors">
                         </div>
-                        <button type="submit" class="w-full py-3.5 bg-[#a81c24] hover:bg-red-700 text-white font-bold rounded-xl shadow-lg shadow-red-900/30 active:scale-95 transition-all text-sm mt-2">
+                        <button type="submit" class="w-full py-3.5 bg-[#a81c24] hover:bg-red-700 text-white font-bold rounded-xl transition-all text-sm mt-2">
                             Masuk
                         </button>
                     </form>
-
-                    <p class="text-center text-sm text-gray-400 mt-6 font-light">
+                    <p class="text-center text-sm text-gray-400 mt-6">
                         Belum punya akun? <button onclick="openModal('daftar')" class="text-white font-semibold underline underline-offset-2 hover:text-red-500">Daftar</button>
                     </p>
                 `;
             } else if (type === 'daftar') {
                 content.innerHTML = `
-                    <h2 class="text-3xl font-black text-white mb-1 tracking-tight">Daftar Akun</h2>
-                    <p class="text-sm text-gray-400 mb-6 font-light">Buat akun pelanggan untuk booking servis.</p>
-                    
-                    <!-- Google Login Button -->
-                    <button type="button" class="w-full flex items-center justify-center gap-3 bg-[#1e1e1e] hover:bg-[#252525] border border-[#333333] text-white py-3 px-4 rounded-xl font-medium text-sm transition-all mb-6 active:scale-95">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24">
-                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-                        </svg>
-                        <span>Lanjutkan dengan Google</span>
-                    </button>
-
-                    <div class="text-center text-xs text-gray-500 mb-6 font-medium">atau dengan email</div>
-
+                    <h2 class="text-3xl font-extrabold text-white mb-1 tracking-tight">Daftar Akun</h2>
+                    <p class="text-sm text-gray-400 mb-6">Buat akun pelanggan untuk booking servis.</p>
                     <form onsubmit="submitRegister(event)" class="space-y-4">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         <div>
                             <label class="block text-xs font-bold text-gray-400 mb-2 tracking-wider">NAMA LENGKAP</label>
-                            <input type="text" id="reg-name" name="name" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm transition-colors" placeholder="Nama Anda">
+                            <input type="text" id="reg-name" name="name" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm transition-colors">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-400 mb-2 tracking-wider">EMAIL</label>
-                            <input type="email" id="reg-email" name="email" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm transition-colors" placeholder="nama@email.com">
+                            <input type="email" id="reg-email" name="email" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm transition-colors">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-400 mb-2 tracking-wider">PASSWORD</label>
-                            <input type="password" id="reg-password" name="password" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm transition-colors" placeholder="Minimal 6 karakter">
+                            <input type="password" id="reg-password" name="password" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm transition-colors">
                         </div>
-                        <button type="submit" class="w-full py-3.5 bg-[#a81c24] hover:bg-red-700 text-white font-bold rounded-xl shadow-lg shadow-red-900/30 active:scale-95 transition-all text-sm mt-2">
+                        <button type="submit" class="w-full py-3.5 bg-[#a81c24] hover:bg-red-700 text-white font-bold rounded-xl transition-all text-sm mt-2">
                             Daftar
                         </button>
                     </form>
-
-                    <p class="text-center text-sm text-gray-400 mt-6 font-light">
+                    <p class="text-center text-sm text-gray-400 mt-6">
                         Sudah punya akun? <button onclick="openModal('login')" class="text-white font-semibold underline underline-offset-2 hover:text-red-500">Masuk</button>
                     </p>
                 `;
             }
         }
 
-        // Open Booking Modal
         function openBookingModal(packageName) {
             const modal = document.getElementById('app-modal');
             const content = document.getElementById('modal-content');
             if (!modal || !content) return;
             modal.classList.remove('hidden');
 
+            const userName = "{{ Auth::user()->name ?? '' }}";
+            const userPhone = "{{ Auth::user()->phone ?? '' }}";
+            @php
+                $defaultVehicle = Auth::check() ? Auth::user()->vehicles()->where('is_default', true)->first() : null;
+            @endphp
+            const defaultVehicleName = "{{ $defaultVehicle->name ?? '' }}";
+            const defaultNopol = "{{ $defaultVehicle->nopol ?? '' }}";
+            const todayDate = new Date().toISOString().split('T')[0];
+
             content.innerHTML = `
-                <h2 class="text-2xl font-extrabold text-white mb-1">Booking Servis</h2>
-                <p class="text-xs text-red-500 font-bold uppercase tracking-wider mb-6">Paket: ${packageName}</p>
-                
-                <form onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                <div class="flex items-center justify-between border-b border-[#262626] pb-4 mb-5">
                     <div>
-                        <label class="block text-xs font-bold text-gray-400 mb-2 tracking-wider">NAMA PEMILIK</label>
-                        <input type="text" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm" placeholder="Nama Anda">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-red-400 bg-red-950/60 border border-red-800/40 px-2.5 py-1 rounded-md mb-1.5">Formulir Reservasi</span>
+                        <h2 class="text-2xl font-extrabold text-white tracking-tight">Booking Servis</h2>
                     </div>
+                    <div class="w-11 h-11 rounded-xl bg-red-950/60 border border-red-800/40 flex items-center justify-center text-red-500">
+                        <i class="fa-solid fa-calendar-check text-lg"></i>
+                    </div>
+                </div>
+
+                <div class="bg-[#1e1e1e] border border-[#2d2d2d] rounded-xl p-3.5 mb-5 flex items-center justify-between gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-gray-400 mb-2 tracking-wider">NOMOR POLISI (NOPOL)</label>
-                        <input type="text" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm" placeholder="B 1234 XYZ">
+                        <p class="text-[11px] text-gray-400">Paket Layanan Dipilih</p>
+                        <p class="text-sm font-bold text-red-400">${packageName}</p>
                     </div>
+                    <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2.5 py-1 rounded-full shrink-0">
+                        Garansi 30 Hari
+                    </span>
+                </div>
+
+                <form onsubmit="handleFormSubmit(event, '${packageName}')" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-400 mb-1.5 tracking-wider">NAMA PEMILIK</label>
+                            <input type="text" id="book-name" value="${userName}" required class="w-full bg-[#222222] border border-[#2f2f2f] focus:border-red-600 rounded-xl px-3.5 py-2.5 text-white focus:outline-none text-sm transition-colors" placeholder="Nama lengkap">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-400 mb-1.5 tracking-wider">NO. WHATSAPP</label>
+                            <input type="text" id="book-phone" value="${userPhone}" required class="w-full bg-[#222222] border border-[#2f2f2f] focus:border-red-600 rounded-xl px-3.5 py-2.5 text-white focus:outline-none text-sm transition-colors" placeholder="08xxxxxxxxxx">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-400 mb-1.5 tracking-wider">MERK / MODEL MOBIL</label>
+                            <input type="text" id="book-vehicle" value="${defaultVehicleName}" required class="w-full bg-[#222222] border border-[#2f2f2f] focus:border-red-600 rounded-xl px-3.5 py-2.5 text-white focus:outline-none text-sm transition-colors" placeholder="Honda HRV">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-400 mb-1.5 tracking-wider">NOMOR POLISI</label>
+                            <input type="text" id="book-nopol" value="${defaultNopol}" required class="w-full bg-[#222222] border border-[#2f2f2f] focus:border-red-600 rounded-xl px-3.5 py-2.5 text-white focus:outline-none text-sm uppercase transition-colors" placeholder="B 1234 XYZ">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-400 mb-1.5 tracking-wider">TANGGAL SERVIS</label>
+                            <input type="date" id="book-date" value="${todayDate}" min="${todayDate}" required class="w-full bg-[#222222] border border-[#2f2f2f] focus:border-red-600 rounded-xl px-3.5 py-2.5 text-white focus:outline-none text-sm transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-400 mb-1.5 tracking-wider">JAM KEDATANGAN</label>
+                            <select id="book-time" class="w-full bg-[#222222] border border-[#2f2f2f] focus:border-red-600 rounded-xl px-3.5 py-2.5 text-white focus:outline-none text-sm transition-colors">
+                                <option value="08:30 WIB">08:30 WIB</option>
+                                <option value="10:00 WIB" selected>10:00 WIB</option>
+                                <option value="13:00 WIB">13:00 WIB</option>
+                                <option value="15:00 WIB">15:00 WIB</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <div>
-                        <label class="block text-xs font-bold text-gray-400 mb-2 tracking-wider">TANGGAL SERVIS</label>
-                        <input type="date" required class="w-full bg-[#222222] border border-[#2d2d2d] focus:border-red-600 rounded-lg px-4 py-3 text-white focus:outline-none text-sm">
+                        <label class="block text-[11px] font-bold text-gray-400 mb-1.5 tracking-wider">CATATAN / KELUHAN KENDARAAN (OPSIONAL)</label>
+                        <textarea id="book-notes" rows="2" class="w-full bg-[#222222] border border-[#2f2f2f] focus:border-red-600 rounded-xl px-3.5 py-2 text-white focus:outline-none text-sm transition-colors" placeholder="Contoh: Bunyi kaki-kaki depan saat jalan rusak..."></textarea>
                     </div>
-                    <button type="submit" class="w-full py-3.5 bg-[#a81c24] hover:bg-red-700 text-white font-bold rounded-xl shadow-lg shadow-red-900/30 active:scale-95 transition-all text-sm mt-2">
-                        Konfirmasi Booking
+
+                    <button type="submit" class="w-full py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow-lg shadow-red-900/40 active:scale-[0.99] transition-all text-sm flex items-center justify-center gap-2 mt-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Konfirmasi Booking Sekarang</span>
                     </button>
                 </form>
             `;
         }
 
         function openAllServicesModal() {
-            openBookingModal('Konsultasi & Layanan Umum');
+            window.location.href = "{{ route('booking.create', ['paket' => 'Konsultasi & Layanan Umum']) }}";
         }
 
         function closeModal() {
@@ -729,7 +680,47 @@
             if (modal) modal.classList.add('hidden');
         }
 
-        // AJAX Handler Form Login
+        async function handleFormSubmit(e, packageName) {
+            e.preventDefault();
+            const customer_name = document.getElementById('book-name').value;
+            const customer_phone = document.getElementById('book-phone').value;
+            const vehicle_name = document.getElementById('book-vehicle').value;
+            const nopol = document.getElementById('book-nopol').value;
+            const booking_date = document.getElementById('book-date').value;
+            const booking_time = document.getElementById('book-time').value;
+            const notes = document.getElementById('book-notes').value;
+
+            const finalPackage = notes ? `${packageName} (${notes})` : packageName;
+
+            try {
+                const res = await fetch('/booking', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({
+                        customer_name,
+                        customer_phone,
+                        vehicle_name,
+                        nopol,
+                        service_package: finalPackage,
+                        booking_date,
+                        booking_time
+                    })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    showNotification(data.message, 'success');
+                } else {
+                    showNotification(data.message || 'Gagal mengirim booking!', 'error');
+                }
+            } catch (err) {
+                showNotification('Terjadi kesalahan koneksi!', 'error');
+            }
+        }
+
+        // AJAX Request Login
         async function submitLogin(e) {
             e.preventDefault();
             const email = document.getElementById('login-email').value;
@@ -748,7 +739,6 @@
                 const data = await res.json();
                 if (res.ok) {
                     showNotification(data.message, 'success');
-                    // Pindah ke dashboard jika admin, atau reload jika pelanggan biasa
                     setTimeout(() => {
                         window.location.href = data.redirect_url || '/';
                     }, 1000);
@@ -756,11 +746,11 @@
                     showNotification(data.message || 'Login gagal!', 'error');
                 }
             } catch (err) {
-                showNotification('Terjadi kesalahan sistem!', 'error');
+                showNotification('Terjadi kesalahan koneksi!', 'error');
             }
         }
 
-        // AJAX Handler Form Register
+        // AJAX Request Register
         async function submitRegister(e) {
             e.preventDefault();
             const name = document.getElementById('reg-name').value;
@@ -785,13 +775,8 @@
                     showNotification(data.message || 'Pendaftaran gagal!', 'error');
                 }
             } catch (err) {
-                showNotification('Terjadi kesalahan sistem!', 'error');
+                showNotification('Terjadi kesalahan koneksi!', 'error');
             }
-        }
-
-        function handleBookingSubmit(e) {
-            e.preventDefault();
-            showNotification('Booking berhasil dikirim! Tim kami akan menghubungi Anda.', 'success');
         }
 
         function showNotification(msg, type = 'success') {
