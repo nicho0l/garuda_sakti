@@ -26,6 +26,7 @@ Route::get('/', function () {
 // Route Halaman Booking Khusus (Kalender & Slot Jam)
 Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
 Route::get('/booking/slots', [BookingController::class, 'bookedSlots'])->name('booking.slots');
+Route::get('/live-queue', [BookingController::class, 'liveQueue'])->name('live.queue');
 
 // Route Simpan Booking Servis ke Database
 Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
@@ -65,6 +66,17 @@ Route::post('/admin/booking/{id}/status', [BookingController::class, 'updateStat
 
 // Route Admin Update Pembayaran
 Route::post('/admin/booking/{id}/payment', [BookingController::class, 'updatePayment'])->name('admin.booking.payment');
+
+// Route Cetak Invoice Continuous Form (9.5" x 5.5") - pastikan tidak ter-cache
+Route::get('/admin/booking/{id}/invoice', function ($id) {
+    if (!Auth::check() || Auth::user()->role !== 'admin') {
+        return redirect('/')->with('error', 'Akses ditolak!');
+    }
+    $booking = Booking::findOrFail($id);
+    $setting = Setting::first();
+
+    return view('admin.invoice_continuous', compact('booking', 'setting'));
+})->name('admin.booking.invoice');
 
 // Route Admin Kelola Layanan (CRUD)
 Route::post('/admin/services', [ServiceController::class, 'store'])->name('admin.services.store');

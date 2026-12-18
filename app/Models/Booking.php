@@ -18,10 +18,20 @@ class Booking extends Model
         'nopol',
         'service_package',
         'booking_date',
+        'queue_date',
+        'queue_number',
         'booking_time',
         'status',
         'total_price',
         'payment_status',
+        'payment_method',
+        'invoice_items',
+        'paid_at',
+    ];
+
+    protected $casts = [
+        'invoice_items' => 'array',
+        'paid_at' => 'datetime',
     ];
 
     public function user()

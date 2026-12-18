@@ -241,6 +241,31 @@
                         Lihat Layanan
                     </a>
                 </div>
+
+                <!-- Papan Live Antrean (Maks. 5 Unit Dikerjakan, Nomor Harian 1-100) -->
+                <div class="mt-10 bg-darkCard/90 border border-darkBorder rounded-2xl p-5 backdrop-blur-md">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <h2 class="text-sm font-bold text-white uppercase tracking-wider">Sedang Dikerjakan (Live)</h2>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-gray-400">
+                            <span>Slot: <strong id="live-slot-counter" class="text-white">0 / 5</strong></span>
+                            <span>Menunggu: <strong id="live-waiting-counter" class="text-amber-400">0</strong></span>
+                        </div>
+                    </div>
+
+                    <div id="live-working-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div class="p-3.5 rounded-xl bg-[#141414] border border-dashed border-[#2b2b2b] text-xs text-gray-500 text-center">
+                            Memuat antrean...
+                        </div>
+                    </div>
+
+                    <div id="live-waiting-strip" class="mt-3 pt-3 border-t border-darkBorder/70 flex flex-wrap items-center gap-2 text-xs text-gray-400">
+                        <span class="text-[11px] font-semibold text-gray-500 uppercase">Antrean Menunggu:</span>
+                        <span class="text-gray-500">-</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -524,7 +549,70 @@
                     }
                 });
             }
+
+            // Live Queue Board polling (setiap 10 detik)
+            fetchLiveQueue();
+            setInterval(fetchLiveQueue, 10000);
         });
+
+        async function fetchLiveQueue() {
+            const grid = document.getElementById('live-working-grid');
+            const slotCounter = document.getElementById('live-slot-counter');
+            const waitingCounter = document.getElementById('live-waiting-counter');
+            const waitingStrip = document.getElementById('live-waiting-strip');
+            if (!grid) return;
+
+            try {
+                const res = await fetch('/live-queue', { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+
+                const working = Array.isArray(data.working_queues) ? data.working_queues : [];
+                const maxSlots = data.max_slots || 5;
+
+                if (slotCounter) slotCounter.innerText = `${working.length} / ${maxSlots}`;
+                if (waitingCounter) waitingCounter.innerText = data.waiting_count ?? 0;
+
+                const cards = [];
+                for (let i = 0; i < maxSlots; i++) {
+                    const item = working[i];
+                    if (item) {
+                        cards.push(`
+                            <div class="p-3.5 rounded-xl bg-[#191919] border border-orange-500/40 flex flex-col justify-between gap-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono text-sm font-black text-orange-400">${item.queue_label}</span>
+                                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-orange-950 text-orange-300 border border-orange-800/40">Dikerjakan</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-white truncate">${item.nopol_masked}</p>
+                                    <p class="text-[11px] text-gray-400 truncate">${item.service_package}</p>
+                                </div>
+                            </div>
+                        `);
+                    } else {
+                        cards.push(`
+                            <div class="p-3.5 rounded-xl bg-[#141414] border border-dashed border-[#2a2a2a] flex flex-col items-center justify-center text-center min-h-[92px]">
+                                <span class="text-[11px] font-semibold text-gray-500">Slot #${i + 1} Kosong</span>
+                                <span class="text-[10px] text-gray-600 mt-0.5">Siap dipanggil</span>
+                            </div>
+                        `);
+                    }
+                }
+                grid.innerHTML = cards.join('');
+
+                const waiting = Array.isArray(data.waiting_queues) ? data.waiting_queues : [];
+                if (waitingStrip) {
+                    if (waiting.length === 0) {
+                        waitingStrip.innerHTML = `<span class="text-[11px] font-semibold text-gray-500 uppercase">Antrean Menunggu:</span><span class="text-xs text-gray-500">Tidak ada antrean menunggu</span>`;
+                    } else {
+                        const badges = waiting.map(w => `<span class="px-2 py-0.5 rounded bg-[#222] border border-[#333] font-mono text-[11px] text-amber-300">${w.queue_label} (${w.nopol_masked})</span>`).join('');
+                        waitingStrip.innerHTML = `<span class="text-[11px] font-semibold text-gray-500 uppercase">Antrean Menunggu:</span>${badges}`;
+                    }
+                }
+            } catch (err) {
+                // Diamkan error polling sementara agar tidak mengganggu UI
+            }
+        }
 
         function openModal(type) {
             const modal = document.getElementById('app-modal');
